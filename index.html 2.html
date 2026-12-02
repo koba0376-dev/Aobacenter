@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>青葉文化センター｜公式ホームページ</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap');
+
+    body {
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+    }
+
+    /* 1978年（昭和53年）タイムスリップ仕様 */
+    body.era-1978 {
+      background-color: #f4ecd8;
+      color: #2c241b;
+      font-family: 'Noto Serif JP', serif;
+    }
+    body.era-1978 #site-header {
+      background-color: #fbf6e9;
+      border-color: #d6c7a9;
+    }
+    body.era-1978 #site-nav {
+      background-color: #efe4c8;
+      border-color: #d6c7a9;
+    }
+    body.era-1978 #site-footer {
+      background-color: #fbf6e9;
+      border-color: #d6c7a9;
+    }
+
+    @keyframes slide-down {
+      from {
+        opacity: 0;
+        transform: translateY(-24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-slide-down {
+      animation: slide-down 0.35s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col transition-colors duration-500">
+
+  <!-- バースデーメッセージ（上からスライド表示・右上の×で閉じる） -->
+  <div id="birthday-overlay" class="fixed inset-x-0 top-0 z-50 hidden px-4 pt-4 pointer-events-none">
+    <div class="max-w-2xl mx-auto bg-gradient-to-br from-rose-50 via-white to-amber-50 border-2 border-rose-200 rounded-2xl shadow-2xl p-6 sm:p-7 relative pointer-events-auto animate-slide-down">
+      <button
+        id="birthday-close-btn"
+        type="button"
+        aria-label="閉じる"
+        class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/80 hover:bg-rose-100 text-slate-500 hover:text-rose-700 flex items-center justify-center text-lg font-bold transition cursor-pointer border border-rose-200"
+      >
+        ×
+      </button>
+      <div class="text-xs font-semibold text-rose-500 tracking-wider mb-2">SPECIAL MESSAGE</div>
+      <p class="text-slate-800 text-sm sm:text-base leading-relaxed whitespace-pre-line pr-6">ママへ誕生日おめでとう！何歳やっけ30歳ぐらい？ちなみに陸上部の友達はママのことめっちゃ若いな〜って言ってたよ。いつもお弁当ありがとう　めっちゃ美味しいから最高やけどトマトは別にいらんかな。誕生日プレゼントがそんなに買えなかったからバースデーカードに気合い入れてみました。もしかしたらむず過ぎて解けへんかもしれんし、隠しネタに気づかないかもだからヒントは聞いてくれたらあげるね。誕生日おめでとう🎉</p>
+    </div>
+  </div>
+
+  <!-- 本を読むモーダル（青葉 in Browser 用） -->
+  <div id="book-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between gap-4 bg-slate-50">
+        <div>
+          <div id="book-modal-meta" class="text-xs text-emerald-700 font-semibold"></div>
+          <h2 id="book-modal-title" class="text-lg font-bold text-slate-900"></h2>
+        </div>
+        <button id="book-modal-close" type="button" aria-label="閉じる" class="w-8 h-8 rounded-full bg-white border border-slate-200 hover:bg-slate-100 text-slate-600 flex items-center justify-center font-bold cursor-pointer">×</button>
+      </div>
+      <div id="book-modal-body" class="p-6 overflow-y-auto text-sm text-slate-700 leading-relaxed whitespace-pre-line"></div>
+    </div>
+  </div>
+
+  <!-- ヘッダー -->
+  <header id="site-header" class="bg-white border-b border-slate-200 sticky top-0 z-30 transition-colors duration-500">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div class="flex items-center justify-between gap-3">
+        <button id="logo-btn" type="button" class="text-left group flex items-center gap-2.5 cursor-pointer">
+          <span id="logo-badge" class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center font-bold text-sm shadow-sm group-hover:bg-emerald-700 transition">青</span>
+          <div>
+            <div class="font-bold text-slate-900 text-base leading-tight">青葉文化センター</div>
+            <div id="logo-sub" class="text-[11px] text-slate-500">Aoba Community &amp; Culture Center</div>
+          </div>
+        </button>
+
+        <!-- モバイル用 受信箱ボタン -->
+        <button
+          type="button"
+          data-page="inbox"
+          class="inbox-trigger md:hidden inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition cursor-pointer"
+        >
+          <span>受信箱</span>
+          <span class="inbox-badge px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-emerald-600 text-white">1</span>
+        </button>
+      </div>
+
+      <!-- 右上：受信箱 ＋ サイト内検索フォーム -->
+      <div class="flex items-center gap-2.5 w-full md:w-auto">
+        <button
+          type="button"
+          data-page="inbox"
+          class="inbox-trigger hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition shrink-0 cursor-pointer"
+        >
+          <span>受信箱</span>
+          <span class="inbox-badge px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-emerald-600 text-white">1</span>
+        </button>
+
+        <form id="search-form" class="flex items-center gap-2 w-full md:w-72">
+          <label for="search-input" class="sr-only">サイト内検索</label>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="キーワードでサイト内検索..."
+            autocomplete="off"
+            class="w-full px-3 py-1.5 text-sm border border-slate-300 rounded-lg bg-slate-50 text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition"
+          />
+          <button
+            type="submit"
+            class="px-3.5 py-1.5 text-sm font-medium bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition shrink-0 cursor-pointer"
+          >
+            検索
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ナビゲーション -->
+    <nav id="site-nav" class="bg-slate-100/80 border-t border-slate-200 transition-colors duration-500">
+      <div class="max-w-5xl mx-auto px-4 flex items-center gap-1 overflow-x-auto py-1.5 text-sm">
+        <button type="button" data-page="home" class="nav-btn px-3 py-1.5 rounded-md font-medium text-emerald-700 bg-emerald-50 whitespace-nowrap cursor-pointer">トップ</button>
+        <button type="button" data-page="news" class="nav-btn px-3 py-1.5 rounded-md font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-200/60 whitespace-nowrap cursor-pointer">お知らせ</button>
+        <button type="button" data-page="purpose" class="nav-btn px-3 py-1.5 rounded-md font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-200/60 whitespace-nowrap cursor-pointer">ご利用目的</button>
+        <button type="button" data-page="guide" class="nav-btn px-3 py-1.5 rounded-md font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-200/60 whitespace-nowrap cursor-pointer">施設案内</button>
+        <button type="button" data-page="access" class="nav-btn px-3 py-1.5 rounded-md font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-200/60 whitespace-nowrap cursor-pointer">アクセス</button>
+        <button type="button" data-page="contact" class="nav-btn px-3 py-1.5 rounded-md font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-200/60 whitespace-nowrap cursor-pointer">お問い合わせ</button>
+        <button id="nav-mrchildren" type="button" data-page="mrchildren" class="nav-btn hidden ml-auto px-2.5 py-1.5 rounded-md text-xs font-normal text-stone-500/80 hover:text-stone-800 hover:bg-amber-200/50 whitespace-nowrap cursor-pointer">ミスチル</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- メインコンテンツ領域 -->
+  <main id="app-main" class="flex-1 max-w-5xl w-full mx-auto px-4 py-8"></main>
+
+  <!-- フッター -->
+  <footer id="site-footer" class="bg-white border-t border-slate-200 mt-12 transition-colors duration-500">
+    <div class="max-w-5xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p id="footer-copy">&copy; 2026 青葉文化センター All Rights Reserved.</p>
+      <p id="footer-hours" class="text-slate-400">開館時間 9:00〜21:00（毎週水曜休館）</p>
+    </div>
+  </footer>
+
+  <!-- さりげない通知トースト -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-slate-100 text-sm px-4 py-3 rounded-xl shadow-lg border border-slate-700"></div>
+
+  <script>
+    // =========================================================
+    // ネタバレ防止用デコーダ（UTF-8 Base64）
+    // =========================================================
+    const _d = (b64) => new TextDecoder().decode(Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)));
+
+    const _K = {
+      bug: ['5pel5LuY44GM44OQ44Kw', 'MTk3OA==', '5pit5ZKM', '5pmC5Yi744GM6YGV44GG'],
+      slip: ['44K/44Kk44Og44K544Oq44OD44OX', '6YGO5Y6744Gr5oi744KL'],
+      turner: "44K/44Kk44Og44K/44O844OK44O8",
+      libSlip: ['44K/44Kk44Og44K544Oq44OD44OX', '6YGO5Y67']
+    };
+
+    // =========================================================
+    // 状態管理（localStorageで進捗保持）
+    // =========================================================
+    const STORAGE_KEY = "aoba_portal_state_v2";
+    const DEFAULT_INBOX = [
+      {
+        id: "welcome",
+        from: "青葉文化センター 事務局",
+        date: "2026.12.01",
+        subject: "オンラインポータルご利用のご案内",
+        body: "青葉文化センターの公式ホームページへようこそ。施設に関するお知らせや各案内は上部メニューからご確認いただけます。何かお気づきの点がございましたら「お問い合わせ」よりご連絡ください。",
+        unread: true,
+        type: "normal"
+      }
+    ];
+
+    const appState = {
+      bugNoticeOpened: false,
+      era1978: false,
+      openedMessageId: null,
+      inboxMessages: [...DEFAULT_INBOX]
+    };
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          bugNoticeOpened: appState.bugNoticeOpened,
+          era1978: appState.era1978,
+          inboxMessages: appState.inboxMessages
+        }));
+      } catch (_) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (typeof parsed.bugNoticeOpened === "boolean") appState.bugNoticeOpened = parsed.bugNoticeOpened;
+        if (typeof parsed.era1978 === "boolean") appState.era1978 = parsed.era1978;
+        if (Array.isArray(parsed.inboxMessages) && parsed.inboxMessages.length > 0) {
+          appState.inboxMessages = parsed.inboxMessages;
+        }
+      } catch (_) {}
+    }
+    loadState();
+
+    // =========================================================
+    // お知らせデータ
+    // =========================================================
+    const NEWS_ITEMS = [
+      {
+        id: "bug-report",
+        date: "2026.12.02",
+        category: "重要",
+        title: "サイトのバグについて",
+        summary: "現在、サイト内の日付・時刻表示に関する不具合を確認しております。",
+        clickable: true,
+        renderDetail: () => `
+          <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-xs max-w-3xl">
+            <button type="button" data-page="news" class="inline-link text-xs font-medium text-emerald-600 hover:underline mb-4 inline-block cursor-pointer">← お知らせ一覧へ戻る</button>
+            <div class="text-xs text-slate-400 mb-1">2026.12.02｜重要</div>
+            <h1 class="text-xl font-bold text-slate-900 mb-4">サイトのバグについて</h1>
+            <div class="space-y-4 text-sm text-slate-700 leading-relaxed">
+              <p>
+                現在、当ホームページの一部におきまして、<strong>日付やサイト内の時刻表示が「昭和」の年代になってしまうバグ</strong>が発生しております。
+              </p>
+              <p>
+                現在原因を調査中ですが、もしこのバグ（不自然な過去の日付表示など）を見つけた方は、お手数ですが「お問い合わせ」ページよりご報告くださいますようお願いいたします。
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-100 flex gap-3">
+              <button type="button" data-page="news" class="inline-link px-4 py-2 text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition cursor-pointer">お知らせに戻る</button>
+              <button type="button" data-page="contact" class="inline-link px-4 py-2 text-xs font-medium bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg transition cursor-pointer">お問い合わせへ</button>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: "birthday-event",
+        date: "2026.12.01",
+        category: "イベント",
+        title: "バースデーイベントのお知らせ",
+        summary: "12月にお誕生日を迎えられる方へ向けた特別企画のご案内です。",
+        clickable: true,
+        renderDetail: () => `
+          <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-xs max-w-3xl">
+            <button type="button" data-page="news" class="inline-link text-xs font-medium text-emerald-600 hover:underline mb-4 inline-block cursor-pointer">← お知らせ一覧へ戻る</button>
+            <div class="text-xs text-slate-400 mb-1">2026.12.01｜イベント</div>
+            <h1 class="text-xl font-bold text-slate-900 mb-4">バースデーイベントのお知らせ</h1>
+            <div class="space-y-4 text-sm text-slate-700 leading-relaxed mb-8">
+              <p>
+                日頃より青葉文化センターをご利用いただき誠にありがとうございます。
+                このたび日頃の感謝を込めて、特別バースデーイベントを開催いたします。
+              </p>
+              <p>
+                該当のお誕生日をご入力いただいた方には、ささやかながら特別なお祝いメッセージをお送りしております。
+              </p>
+            </div>
+
+            <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+              <p class="text-sm font-semibold text-slate-800 mb-3">イベント参加の方は誕生日を記入してください</p>
+              <form id="birthday-form" class="flex flex-wrap items-center gap-2 text-sm">
+                <input
+                  id="birth-month"
+                  type="number"
+                  min="1"
+                  max="12"
+                  required
+                  placeholder="12"
+                  class="w-16 px-2.5 py-1.5 text-center border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                />
+                <span class="font-medium text-slate-700">月</span>
+                <input
+                  id="birth-day"
+                  type="number"
+                  min="1"
+                  max="31"
+                  required
+                  placeholder="2"
+                  class="w-16 px-2.5 py-1.5 text-center border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                />
+                <span class="font-medium text-slate-700">日</span>
+                <button
+                  type="submit"
+                  class="ml-2 px-4 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-medium rounded-lg transition cursor-pointer"
+                >
+                  確認する
+                </button>
+              </form>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: "winter-reading",
+        date: "2026.11.28",
+        bugDate: "1978.12.02",
+        category: "図書室",
+        title: "冬の朗読会・絵本の読み聞かせ会のご案内",
+        summary: "12月14日（月）に1F多目的ホールにて、地域ボランティアによる朗読会を開催します。",
+        clickable: false
+      },
+      {
+        id: "wifi-maintenance",
+        date: "2026.11.20",
+        category: "施設管理",
+        title: "館内無料Wi-Fi設備メンテナンスのお知らせ",
+        summary: "12月8日午前中、ネットワーク機器の更新作業のため一部エリアで接続が不安定になります。",
+        clickable: false
+      },
+      {
+        id: "gallery-entry",
+        date: "2026.11.10",
+        category: "募集",
+        title: "新春「市民ギャラリー」出展作品の募集について",
+        summary: "絵画・写真・書道など、地域のみなさまの作品を募集しています。締切は12月20日です。",
+        clickable: false
+      },
+      {
+        id: "year-end",
+        date: "2026.11.05",
+        category: "施設管理",
+        title: "年末年始の休館日および図書返却ポストのご案内",
+        summary: "12月29日〜1月3日は全館休館となります。図書の返却は正面玄関横の返却ポストをご利用ください。",
+        clickable: false
+      },
+      {
+        id: "basement-ac",
+        date: "2026.11.02",
+        category: "重要",
+        title: "地下資料室の空調点検に伴う立入制限について",
+        summary: "現在、地下資料室（B1F）の空調設備に異常が報告されており、一般の方の立入を制限しております。",
+        clickable: false
+      },
+      {
+        id: "local-history",
+        date: "2026.10.25",
+        category: "展示",
+        title: "郷土歴史コーナー「青葉町の記録」展示スタート",
+        summary: "昭和30年代からの写真資料を公開しています。なお、一部の古い記録は整理中のため未公開となっています。",
+        clickable: false
+      }
+    ];
+
+    const NEWS_ITEMS_1978 = [
+      {
+        date: "1978.12.02",
+        category: "特別記録",
+        title: "1978年生まれの青春プレイバック：中学〜大学時代の流行まとめ",
+        summary: "1978年（昭和53年）生まれの世代が中学・高校・大学時代を過ごした1990年代〜2000年頃のカルチャー・流行トピックを振り返ります。"
+      },
+      {
+        date: "中学時代",
+        category: "1991〜1994年頃",
+        title: "Jリーグ開幕＆スーパーファミコン、そして90年代J-POPの幕開け",
+        summary: "1993年のJリーグ開幕に日本中が沸き、放課後はスーパーファミコンや『スラムダンク』が定番。音楽ではミリオンヒットが次々と生まれ始めた時代です。"
+      },
+      {
+        date: "高校時代",
+        category: "1994〜1997年頃",
+        title: "ポケベル・プリクラ・たまごっち・ルーズソックスが大流行！",
+        summary: "1995年にプリクラが登場し、1996年にはポケベルの契約数がピーク（数字の語呂合わせメッセージ）に。カバンにはたまごっち、足元はルーズソックス、街には小室ファミリーや安室奈美恵の曲が溢れていました。"
+      },
+      {
+        date: "大学時代",
+        category: "1997〜2001年頃",
+        title: "PHS・ガラケーからiモードへ、MDウォークマンと歌姫ブーム",
+        summary: "一人一台の携帯電話が当たり前になり、MDに好きな曲を入れて通学するのが定番に。宇多田ヒカルや浜崎あゆみら平成の歌姫たちがチャートを席巻し、2000年のミレニアムを迎えました。"
+      },
+      {
+        date: "中学時代",
+        category: "1991年",
+        title: "トレンディドラマ全盛期『東京ラブストーリー』『101回目のプロポーズ』",
+        summary: "月曜夜9時は街から人が消えると言われた社会現象。「カンチ！」や「僕は死にましぇん」など名セリフが学校中でも話題になりました。"
+      },
+      {
+        date: "中学時代",
+        category: "1991年",
+        title: "『ストリートファイターII』アーケード＆家庭用で大ブーム",
+        summary: "放課後のゲームセンターや友達の家で、波動拳や昇龍拳のコマンド入力を夢中で練習した格闘ゲームブームの原点です。"
+      },
+      {
+        date: "中学時代",
+        category: "1992年",
+        title: "『美少女戦士セーラームーン』アニメ放送開始",
+        summary: "「月に代わっておしおきよ！」の決め台詞とともに一大ブームとなり、グッズや主題歌が世代を超えて親しまれました。"
+      },
+      {
+        date: "中学時代",
+        category: "1992〜1993年",
+        title: "ナタデココ＆ティラミスなど空前のスイーツブーム",
+        summary: "コンビニやファミレスでも手軽に買えるようになり、独特の食感とカタカナの名前にワクワクした時代です。"
+      },
+      {
+        date: "中学時代",
+        category: "1993年",
+        title: "ジュリアナ東京＆『もつ鍋』『チーズ蒸しパン』流行",
+        summary: "バブルの余韻が残るテレビの話題と、家庭やコンビニで定番化したグルメが同居していた平成初期のカルチャーです。"
+      },
+      {
+        date: "中学時代",
+        category: "1993年",
+        title: "ドラマ『ひとつ屋根の下』『高校教師』『あすなろ白書』",
+        summary: "毎週欠かさず観て、翌日の教室で感想を語り合うのが日課だった名作ドラマが次々と放送されました。"
+      },
+      {
+        date: "高校時代",
+        category: "1994年",
+        title: "イチローが日本プロ野球初のシーズン200安打達成",
+        summary: "最終的にシーズン210安打を記録し、日本中に衝撃を与えた伝説の年。振り子打法を真似する人も続出しました。"
+      },
+      {
+        date: "高校時代",
+        category: "1994年末",
+        title: "PlayStation＆セガサターン発売で次世代ゲーム機戦争",
+        summary: "3Dポリゴンの美しい映像に誰もが驚き、CD-ROM時代へとゲームが大きく進化した瞬間でした。"
+      },
+      {
+        date: "高校時代",
+        category: "1995年",
+        title: "『新世紀エヴァンゲリオン』TV放送開始＆『残酷な天使のテーゼ』",
+        summary: "深い考察ブームを巻き起こしたアニメ作品。カラオケの定番曲としても長く歌い継がれています。"
+      },
+      {
+        date: "高校時代",
+        category: "1995年",
+        title: "Windows 95発売＆「インターネット元年」",
+        summary: "深夜販売に行列ができるほど注目され、パソコンやインターネットが一気に身近になり始めました。"
+      },
+      {
+        date: "高校時代",
+        category: "1996年",
+        title: "『ポケットモンスター 赤・緑』発売＆『ロングバケーション』",
+        summary: "ゲームボーイの通信ケーブルでのポケモン交換や、木村拓哉・山口智子主演の「ロンバケ」現象が記憶に残る年です。"
+      },
+      {
+        date: "高校時代",
+        category: "1997年",
+        title: "『ASAYAN』からモーニング娘。誕生＆映画『もののけ姫』公開",
+        summary: "オーディション番組の熱狂から国民的アイドルグループが誕生し、劇場では『もののけ姫』が大ヒットを記録しました。"
+      },
+      {
+        date: "大学時代",
+        category: "1998年",
+        title: "長野冬季オリンピック開催＆明石海峡大橋開通",
+        summary: "スキージャンプ団体の大逆転金メダルに日本中が感動し、世界最長の吊り橋が開通した記念すべき年です。"
+      },
+      {
+        date: "大学時代",
+        category: "1999年",
+        title: "携帯・PHSの電話番号11桁化（090スタート）＆世紀末ムード",
+        summary: "1999年1月1日に携帯番号が11桁になり、電話帳の書き換えに追われたのも懐かしい思い出です。"
+      },
+      {
+        date: "大学時代",
+        category: "2000年",
+        title: "PlayStation 2発売＆二千円札・2000年問題（Y2K）",
+        summary: "DVD再生もできるPS2の登場に沸き、新500円硬貨や二千円札の発行など新しい世紀の幕開けを感じた年でした。"
+      }
+    ];
+
+    function getDisplayDate(item) {
+      if (appState.bugNoticeOpened && item.bugDate) {
+        return item.bugDate;
+      }
+      return item.date;
+    }
+
+    // =========================================================
+    // 青葉 in Browser の蔵書データ（20冊 + 検索限定1冊）
+    // =========================================================
+    const LIBRARY_BOOKS = [
+      {
+        id: "book-1",
+        title: "放課後の図書室と消えたしおり",
+        author: "青葉 みのり",
+        category: "短編小説",
+        readable: true,
+        recommended: true,
+        rank: 1,
+        isNew: true,
+        summary: "夕暮れの図書室で、古い文庫本に挟まっていた一枚のしおりをめぐる心温まる物語。",
+        body: `放課後の図書室には、いつも少しだけ甘い古い紙の匂いがした。
+窓際の席に座った紗英は、借りてきたばかりの文庫本を開いたとき、見覚えのない押し花のしおりが挟まっていることに気づいた。
+
+裏には鉛筆の丸い文字で「12月2日、またここで」と書かれている。
+ページをめくるたびに、誰かが大切にしていた時間の欠片に触れたような気がして、紗英はそっとそのしおりを元のページに戻した。
+
+帰り道、商店街のコロッケの匂いに思わず足が速くなる。当たり前の毎日の中に、きっとこんな小さな宝物がいくつも隠れているのだろう。`
+      },
+      {
+        id: "book-2",
+        title: "多可の通りに降る雪",
+        author: "簗野 健太",
+        category: "短編小説",
+        readable: true,
+        recommended: true,
+        rank: 2,
+        isNew: false,
+        summary: "冬の夕暮れ、商店街の灯りと帰りを待つ家族の温かさを描いたショートストーリー。",
+        body: `十二月に入ると、多可の通りの街路樹には少し早めに冬の風が吹き抜ける。
+駅の改札を出た瞬間、白い息がふわりと夜空に溶けた。
+
+角の豆腐屋の前を通ると、湯気の向こうから「おかえり」と声をかけてくれるおばちゃんの笑顔がある。
+どんなに忙しい一日でも、家の明かりが見えた瞬間に肩の力が抜けていくのは不思議なものだ。
+
+食卓に並ぶ湯気の立つご飯と、少し焦げた卵焼き。それだけで、明日もまた頑張れる気がした。`
+      },
+      {
+        id: "book-3",
+        title: "地域の達人インタビュー 第4回：K市Y区 イケ・メン・スギテヤ・バイさん",
+        author: "聞き手：ウワソ・レメッチャ・イ・イヤン",
+        category: "インタビュー資料",
+        readable: true,
+        recommended: true,
+        rank: 3,
+        isNew: true,
+        summary: "K市Y区在住のイケ・メン・スギテヤ・バイさんに、身近な“料理の達人”について伺った特別インタビュー記録。",
+        body: `【インタビュアー】ウワソ・レメッチャ・イ・イヤン（以下 W）
+【ゲスト】K市Y区在住 イケ・メン・スギテヤ・バイ（以下 Q）
+
+W
+驚くほど美味しいご飯を作れる人を知っているのだとか
+
+Q
+はい。私も毎日驚いています。あんなに美味しいのを作れるなんて。
+
+W
+毎日？もしかしてその人はあなたの身の回りの人なんですか？
+
+Q
+はい。お弁当から夜ご飯までそれはもう絶品。私の関係者のとんかつが大好きな人は店出せると何回も言っています
+
+W
+そんなにも美味しいとはわたしも食べてみたいです
+
+Q
+しかもそれだけじゃないんです
+
+W
+というと？
+
+Q
+他に洗濯物や洗い物などの家事もほとんど毎日こなしてるんですよ
+
+W
+それはもうどういうことですか。そんなにやって大丈夫なんですか？
+
+Q
+ちゃんと休んでほしいですね。
+
+W
+不満とかないんじゃないんですか？
+
+Q
+いやそんなことはないです。名前は出しませんが、赤くて丸いのやつだったり、切ったら涙出てくるやつだったり、それが長くなったやつだったりと入れてくるんですよ
+
+W
+インタビューは以上となります。ありがとうございました。
+
+Q
+ありがとうございました`
+      },
+      { id: "book-4", title: "大位市百年史・上巻", author: "大位市郷土史編纂委員会", category: "郷土資料", readable: false, rank: 4, isNew: false },
+      { id: "book-5", title: "家庭でできる季節の常備菜", author: "森下 佳子", category: "実用書", readable: false, rank: 5, isNew: true },
+      { id: "book-6", title: "昭和50年代の駅前風景写真集", author: "青葉写真クラブ", category: "写真集", readable: false, isNew: false },
+      { id: "book-7", title: "はじめての植物図鑑", author: "高橋 誠", category: "自然科学", readable: false, isNew: false },
+      { id: "book-8", title: "夜明けのランナーたち", author: "佐伯 翔", category: "小説", readable: false, isNew: true },
+      { id: "book-9", title: "簗野区まちあるきマップ解説", author: "地域観光協会", category: "ガイド", readable: false, isNew: false },
+      { id: "book-10", title: "古い時計の直し方", author: "時計工房・時雨", category: "技術", readable: false, isNew: false },
+      { id: "book-11", title: "日曜大工の基本と応用", author: "木下 匠", category: "実用書", readable: false, isNew: false },
+      { id: "book-12", title: "世界の不思議なお話集", author: "翻訳研究会", category: "童話", readable: false, isNew: false },
+      { id: "book-13", title: "お弁当づくりの工夫100選", author: "食育研究会", category: "料理", readable: false, isNew: true },
+      { id: "book-14", title: "青葉川の水質と生き物調査", author: "市民環境調査隊", category: "郷土資料", readable: false, isNew: false },
+      { id: "book-15", title: "昭和53年の暮らしと流行", author: "生活文化研究所", category: "歴史", readable: false, isNew: false },
+      { id: "book-16", title: "静かな森の詩集", author: "水野 詩織", category: "詩集", readable: false, isNew: false },
+      { id: "book-17", title: "地域サークル活動記録 2025", author: "青葉文化センター", category: "記録", readable: false, isNew: false },
+      { id: "book-18", title: "星座と冬の夜空ガイド", author: "天体観測同好会", category: "自然科学", readable: false, isNew: false },
+      { id: "book-19", title: "日本の伝統和菓子めぐり", author: "甘味堂出版", category: "文化", readable: false, isNew: false },
+      { id: "book-20", title: "図書館司書の仕事日記", author: "館内図書室", category: "エッセイ", readable: false, isNew: false }
+    ];
+
+    // =========================================================
+    // 通常ページの定義
+    // =========================================================
+    const NORMAL_PAGES = {
+      home: {
+        title: "トップページ",
+        keywords: ["トップ", "ホーム", "青葉", "文化センター"],
+        render: () => {
+          if (appState.era1978) {
+            return `
+              <section class="bg-amber-900 text-amber-50 rounded-2xl p-6 sm:p-10 shadow-sm mb-8 border border-amber-700">
+                <p class="text-amber-200 text-xs font-medium tracking-wider mb-2">昭和53年（1978年）12月2日</p>
+                <h1 class="text-2xl sm:text-3xl font-bold mb-3">青葉文化センターへようこそ（1978年記録）</h1>
+                <p class="text-amber-100 text-sm sm:text-base max-w-2xl leading-relaxed">
+                  昭和53年12月2日――それは、のちに大切な存在となる素敵な女性が誕生した記念すべき日です。
+                  当センターもこの時代から地域の皆さまの毎日を見守り続けています。
+                </p>
+              </section>
+
+              <div class="grid md:grid-cols-3 gap-6 mb-8">
+                <div class="md:col-span-2 bg-amber-50/90 rounded-xl border border-amber-200 p-5 shadow-xs">
+                  <div class="flex items-center justify-between mb-4">
+                    <h2 class="font-bold text-stone-900 text-lg">昭和53年のお知らせ</h2>
+                    <button type="button" data-page="news" class="inline-link text-xs font-medium text-amber-800 hover:underline cursor-pointer">すべて見る →</button>
+                  </div>
+                  <ul class="divide-y divide-amber-200/70 text-sm">
+                    ${NEWS_ITEMS_1978.map((item) => `
+                      <li class="py-3 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
+                        <span class="text-xs text-amber-800 font-semibold shrink-0">${item.date}</span>
+                        <span class="text-stone-800">${item.title}</span>
+                      </li>
+                    `).join('')}
+                  </ul>
+                </div>
+
+                <div class="bg-amber-50/90 rounded-xl border border-amber-200 p-5 shadow-xs flex flex-col justify-between">
+                  <div>
+                    <h2 class="font-bold text-stone-900 text-lg mb-3">本日の開館状況</h2>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-200/70 text-amber-900 text-xs font-semibold mb-3">
+                      昭和53年12月2日 通常開館
+                    </div>
+                    <p class="text-xs text-stone-700 leading-relaxed mb-3">
+                      1Fロビー・2F図書室はどなたでもご利用いただけます。開館時間は午前9時から午後9時までです。
+                    </p>
+                  </div>
+                  <button type="button" data-page="news" class="inline-link mt-2 py-2 text-xs font-medium text-center bg-amber-800 text-amber-50 rounded-lg hover:bg-amber-900 transition cursor-pointer">
+                    お知らせを見る
+                  </button>
+                </div>
+              </div>
+            `;
+          }
+
+          return `
+            <section class="bg-gradient-to-br from-emerald-600 to-teal-700 text-white rounded-2xl p-6 sm:p-10 shadow-sm mb-8">
+              <p class="text-emerald-100 text-xs font-medium tracking-wider uppercase mb-2">Aoba Community Portal</p>
+              <h1 class="text-2xl sm:text-3xl font-bold mb-3">地域の学びと交流の場へようこそ</h1>
+              <p class="text-emerald-50 text-sm sm:text-base max-w-2xl leading-relaxed">
+                青葉文化センターは、市民のみなさまの文化活動・生涯学習・地域交流を支援する公共施設です。
+                図書室、多目的ホール、展示ギャラリーなどをご自由にご利用いただけます。
+              </p>
+            </section>
+
+            <div class="grid md:grid-cols-3 gap-6 mb-8">
+              <div class="md:col-span-2 bg-white rounded-xl border border-slate-200 p-5 shadow-xs">
+                <div class="flex items-center justify-between mb-4">
+                  <h2 class="font-bold text-slate-900 text-lg">最新のお知らせ</h2>
+                  <button type="button" data-page="news" class="inline-link text-xs font-medium text-emerald-600 hover:underline cursor-pointer">すべて見る →</button>
+                </div>
+                <ul class="divide-y divide-slate-100 text-sm">
+                  ${NEWS_ITEMS.slice(0, 6).map((item) => {
+                    const displayDate = getDisplayDate(item);
+                    const isBugged = appState.bugNoticeOpened && item.bugDate;
+                    return `
+                      <li class="py-3 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
+                        <span class="text-xs shrink-0 ${isBugged ? 'text-amber-700 font-semibold' : 'text-slate-400'}">${displayDate}</span>
+                        ${item.clickable
+                          ? `<button type="button" data-news-id="${item.id}" class="news-open-btn text-left text-emerald-700 font-medium hover:underline cursor-pointer">${item.title}</button>`
+                          : `<span class="text-slate-700">${item.title}</span>`
+                        }
+                      </li>
+                    `;
+                  }).join('')}
+                </ul>
+              </div>
+
+              <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between">
+                <div>
+                  <h2 class="font-bold text-slate-900 text-lg mb-3">本日の開館状況</h2>
+                  <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold mb-3">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    通常開館中（9:00〜21:00）
+                  </div>
+                  <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                    1Fロビー・2F図書室はどなたでもご利用いただけます。地下書庫（B1F）は現在関係者のみ立入可能です。
+                  </p>
+                  <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600">
+                    <div class="font-semibold text-slate-800 mb-0.5">所在地</div>
+                    大位市簗野区多可の通り前
+                  </div>
+                </div>
+                <div class="mt-4 grid grid-cols-2 gap-2">
+                  <button type="button" data-page="guide" class="inline-link py-2 text-xs font-medium text-center border border-slate-200 rounded-lg hover:bg-slate-50 transition cursor-pointer">
+                    施設案内
+                  </button>
+                  <button type="button" data-page="access" class="inline-link py-2 text-xs font-medium text-center border border-slate-200 rounded-lg hover:bg-slate-50 transition cursor-pointer">
+                    アクセス
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      },
+
+      news: {
+        title: "お知らせ",
+        keywords: ["お知らせ", "ニュース", "バグ", "バースデー", "イベント", "休館", "点検", "展示", "図書"],
+        render: () => {
+          if (appState.era1978) {
+            return `
+              <div class="bg-amber-50/90 rounded-xl border border-amber-200 p-6 shadow-xs">
+                <h1 class="text-xl font-bold text-stone-900 mb-5">お知らせ一覧（昭和53年）</h1>
+                <div class="divide-y divide-amber-200 text-sm">
+                  ${NEWS_ITEMS_1978.map((item) => `
+                    <article class="py-4 first:pt-0 last:pb-0">
+                      <div class="text-xs text-amber-800 font-semibold mb-1">${item.date}｜${item.category}</div>
+                      <h2 class="font-semibold text-stone-900 mb-1">${item.title}</h2>
+                      <p class="text-stone-700 leading-relaxed">${item.summary}</p>
+                    </article>
+                  `).join('')}
+                </div>
+              </div>
+            `;
+          }
+
+          return `
+            <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-xs">
+              <h1 class="text-xl font-bold text-slate-900 mb-5">お知らせ一覧</h1>
+              <div class="divide-y divide-slate-100 text-sm">
+                ${NEWS_ITEMS.map((item) => {
+                  const displayDate = getDisplayDate(item);
+                  const isBugged = appState.bugNoticeOpened && item.bugDate;
+                  return `
+                    <article class="py-4 first:pt-0 last:pb-0">
+                      <div class="text-xs mb-1 ${isBugged ? 'text-amber-700 font-semibold' : 'text-slate-400'}">${displayDate}｜${item.category}</div>
+                      ${item.clickable
+                        ? `<button type="button" data-news-id="${item.id}" class="news-open-btn font-semibold text-emerald-700 hover:underline text-left text-base mb-1 cursor-pointer">${item.title} →</button>`
+                        : `<h2 class="font-semibold text-slate-800 mb-1">${item.title}</h2>`
+                      }
+                      <p class="text-slate-600 leading-relaxed">${item.summary}</p>
+                    </article>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }
+      },
+
+      purpose: {
+        title: "ご利用目的",
+        keywords: ["ご利用目的", "目的", "利用", "予約", "貸出", "学習", "サークル", "青葉 in Browser"],
+        render: () => `
+          <div class="space-y-6">
+            <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-xs">
+              <h1 class="text-xl font-bold text-slate-900 mb-2">ご利用目的別のご案内</h1>
+              <p class="text-sm text-slate-600 mb-6">目的に合わせて館内の各スペースをご利用いただけます。</p>
+              <div class="grid sm:grid-cols-3 gap-4 text-sm">
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                  <div class="font-bold text-emerald-700 mb-1.5">本を借りる・調べる</div>
+                  <p class="text-xs text-slate-600 leading-relaxed">2F図書室にて図書の貸出・閲覧が可能です。利用カードは1F総合受付で即日発行できます。</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                  <div class="font-bold text-emerald-700 mb-1.5">イベント・サークル活動</div>
+                  <p class="text-xs text-slate-600 leading-relaxed">1F多目的ホールや会議室を団体向けに貸し出しています。利用日の2週間前までにご申請ください。</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                  <div class="font-bold text-emerald-700 mb-1.5">地域の歴史を知る</div>
+                  <p class="text-xs text-slate-600 leading-relaxed">郷土歴史コーナーでは、地域の変遷を辿る写真や資料を常設展示しています。</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- ご利用案内の下に配置する開けるページ：青葉 in Browser -->
+            <div class="bg-gradient-to-r from-emerald-50 to-teal-50 rounded-xl border border-emerald-200 p-6 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <div>
+                <span class="inline-block text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-600 text-white mb-1.5">オンライン読書サービス</span>
+                <h2 class="text-lg font-bold text-slate-900">青葉 in Browser</h2>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                  図書室の蔵書や地域の資料をブラウザ上でそのままお読みいただけます（随時本を追加中）。
+                </p>
+              </div>
+              <button type="button" data-page="library" class="inline-link shrink-0 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium rounded-lg shadow-xs transition cursor-pointer">
+                青葉 in Browser を開く →
+              </button>
+            </div>
+          </div>
+        `
+      },
+
+      library: {
+        title: "青葉 in Browser",
+        keywords: ["青葉 in Browser", "本", "読書", "小説", "図書", "電子書籍"],
+        render: () => {
+          const recommendedBooks = LIBRARY_BOOKS.filter((b) => b.recommended);
+          const rankingBooks = LIBRARY_BOOKS.filter((b) => b.rank).sort((a, b) => a.rank - b.rank);
+          const newBooks = LIBRARY_BOOKS.filter((b) => b.isNew);
+
+          return `
+            <div class="space-y-8">
+              <!-- ヘッダーバナー & 青葉 in Browser 専用検索バー -->
+              <section class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-4">
+                  <div>
+                    <span class="text-xs font-semibold text-emerald-700 tracking-wider uppercase">Aoba Digital Library</span>
+                    <h1 class="text-2xl font-bold text-slate-900 mt-0.5">青葉 in Browser</h1>
+                  </div>
+                  <form id="library-search-form" class="flex items-center gap-2 w-full md:w-80">
+                    <label for="library-search-input" class="sr-only">蔵書検索</label>
+                    <input
+                      id="library-search-input"
+                      type="text"
+                      placeholder="本のタイトル・キーワードを検索..."
+                      autocomplete="off"
+                      class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white"
+                    />
+                    <button type="submit" class="px-4 py-2 text-sm font-medium bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg shrink-0 cursor-pointer">
+                      検索
+                    </button>
+                  </form>
+                </div>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  青葉文化センターの蔵書や地域の記録をブラウザ上で読めるオンライン読書ページです。
+                  現在、<strong>随時本を追加中</strong>のため、一部作品は公開準備中となっております。
+                </p>
+
+                <!-- 蔵書検索結果エリア -->
+                <div id="library-search-result" class="hidden mt-5 pt-5 border-t border-slate-200"></div>
+              </section>
+
+              <!-- 蔵書一覧（20冊） -->
+              <section class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
+                <div class="flex items-center justify-between mb-4">
+                  <h2 class="text-lg font-bold text-slate-900">登録書籍一覧（全${LIBRARY_BOOKS.length}冊・随時追加中）</h2>
+                  <span class="text-xs text-slate-500">公開中: 3冊 / 準備中: 17冊</span>
+                </div>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                  ${LIBRARY_BOOKS.map((book) => `
+                    <div class="p-3 rounded-lg border ${book.readable ? 'border-emerald-200 bg-emerald-50/40' : 'border-slate-200 bg-slate-50/60'} flex flex-col justify-between gap-2">
+                      <div>
+                        <div class="text-[10px] font-semibold ${book.readable ? 'text-emerald-700' : 'text-slate-400'} mb-0.5">${book.category}</div>
+                        <div class="font-bold text-slate-800 leading-snug">${book.title}</div>
+                        <div class="text-slate-500 mt-0.5">${book.author}</div>
+                      </div>
+                      ${book.readable
+                        ? `<button type="button" data-book-id="${book.id}" class="read-book-btn text-left font-semibold text-emerald-700 hover:underline cursor-pointer">この作品を読む →</button>`
+                        : `<span class="text-[11px] text-slate-400">公開準備中</span>`
+                      }
+                    </div>
+                  `).join('')}
+                </div>
+              </section>
+
+              <!-- アクセスランキング & 新着書籍 -->
+              <section class="grid md:grid-cols-2 gap-6">
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
+                  <h2 class="text-lg font-bold text-slate-900 mb-4">アクセスランキング</h2>
+                  <ol class="space-y-3 text-sm">
+                    ${rankingBooks.map((book) => `
+                      <li class="flex items-center justify-between gap-3 pb-2.5 border-b border-slate-100 last:border-b-0 last:pb-0">
+                        <div class="flex items-center gap-3">
+                          <span class="w-6 h-6 rounded-full ${book.rank <= 3 ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-600'} text-xs font-bold flex items-center justify-center shrink-0">${book.rank}</span>
+                          <div>
+                            <div class="font-semibold text-slate-800">${book.title}</div>
+                            <div class="text-xs text-slate-500">${book.author}</div>
+                          </div>
+                        </div>
+                        ${book.readable
+                          ? `<button type="button" data-book-id="${book.id}" class="read-book-btn text-xs font-medium text-emerald-700 hover:underline shrink-0 cursor-pointer">読む</button>`
+                          : `<span class="text-xs text-slate-400 shrink-0">準備中</span>`
+                        }
+                      </li>
+                    `).join('')}
+                  </ol>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
+                  <h2 class="text-lg font-bold text-slate-900 mb-4">新着書籍</h2>
+                  <ul class="space-y-3 text-sm">
+                    ${newBooks.map((book) => `
+                      <li class="flex items-center justify-between gap-3 pb-2.5 border-b border-slate-100 last:border-b-0 last:pb-0">
+                        <div>
+                          <span class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 mr-1.5">NEW</span>
+                          <span class="font-semibold text-slate-800">${book.title}</span>
+                          <div class="text-xs text-slate-500 mt-0.5">${book.author}｜${book.category}</div>
+                        </div>
+                        ${book.readable
+                          ? `<button type="button" data-book-id="${book.id}" class="read-book-btn text-xs font-medium text-emerald-700 hover:underline shrink-0 cursor-pointer">読む</button>`
+                          : `<span class="text-xs text-slate-400 shrink-0">準備中</span>`
+                        }
+                      </li>
+                    `).join('')}
+                  </ul>
+                </div>
+              </section>
+
+              <!-- おすすめの本（読める3冊） -->
+              <section class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
+                <h2 class="text-lg font-bold text-slate-900 mb-1">おすすめの本</h2>
+                <p class="text-xs text-slate-500 mb-5">現在ブラウザで全文お読みいただけるおすすめの3作品です。</p>
+                <div class="grid md:grid-cols-3 gap-5">
+                  ${recommendedBooks.map((book) => `
+                    <article class="p-5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
+                      <div>
+                        <span class="inline-block text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded mb-2">${book.category}</span>
+                        <h3 class="font-bold text-slate-900 text-base mb-1">${book.title}</h3>
+                        <p class="text-xs text-slate-500 mb-3">${book.author}</p>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-4">${book.summary}</p>
+                      </div>
+                      <button type="button" data-book-id="${book.id}" class="read-book-btn w-full py-2 px-3 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg transition cursor-pointer">
+                        この作品を読む
+                      </button>
+                    </article>
+                  `).join('')}
+                </div>
+              </section>
+            </div>
+          `;
+        }
+      },
+
+      mrchildren: {
+        title: "ミスチル活動まとめ",
+        keywords: ["ミスチル", "Mr.Children", "桜井和寿"],
+        render: () => `
+          <div class="bg-amber-50/90 rounded-xl border border-amber-200 p-6 shadow-xs">
+            <div class="text-xs text-amber-800 font-semibold mb-1">特別お知らせ｜音楽アーカイブ</div>
+            <h1 class="text-xl font-bold text-stone-900 mb-2">Mr.Children（ミスチル）活動まとめ</h1>
+            <p class="text-xs sm:text-sm text-stone-700 leading-relaxed mb-6">
+              メンバーは桜井和寿（Vo/Gt）、田原健一（Gt）、中川敬輔（Ba）、鈴木英哉（Dr）の4人。1989年に結成され、時代とともに歩み続ける日本のロックバンドの軌跡をまとめました。
+            </p>
+            <div class="space-y-4 text-sm">
+              <div class="p-4 rounded-xl bg-white/80 border border-amber-200">
+                <div class="text-xs font-bold text-amber-900 mb-1">1992年〜1996年｜メジャーデビューと黄金期</div>
+                <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+                  1992年5月にトイズファクトリーよりメジャーデビュー。『CROSS ROAD』のロングヒットを経て、1994年6月発売の『innocent world』で初のオリコン1位＆第36回日本レコード大賞を受賞。同年発売のアルバム『Atomic Heart』（340万枚突破）や『Tomorrow never knows』（276万枚）など、社会現象となる大ヒットを連発しました。
+                </p>
+              </div>
+              <div class="p-4 rounded-xl bg-white/80 border border-amber-200">
+                <div class="text-xs font-bold text-amber-900 mb-1">1997年〜1999年｜活動休止と『終わりなき旅』での再始動</div>
+                <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+                  1997年の活動休止期間を経て、1998年2月に『ニシエヒガシエ』を発売。同年10月に『終わりなき旅』をリリースし、音楽活動を本格的に再開しました。1999年にはアルバム『DISCOVERY』とともに全国ツアーを開催しています。
+                </p>
+              </div>
+              <div class="p-4 rounded-xl bg-white/80 border border-amber-200">
+                <div class="text-xs font-bold text-amber-900 mb-1">2000年代〜現在｜10周年、ap bank、そして進化し続ける旅</div>
+                <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+                  2002年にデビュー10周年を迎え『IT'S A WONDERFUL WORLD』を発売。桜井さんの療養による一時休止を乗り越え、年末の横浜アリーナ一夜限りライブや『HERO』で力強く復帰しました。その後も『掌/くるみ』『しるし』などの名曲や野外フェス「ap bank fes」、2011年の震災復興支援曲『かぞえうた』、2019年の初海外単独公演（台北アリーナ）など、世代を超えて愛され続けています。
+                </p>
+              </div>
+              <div class="p-4 rounded-xl bg-white/80 border border-amber-200">
+                <div class="text-xs font-bold text-amber-900 mb-1">1992年5月｜1stアルバム『EVERYTHING』でメジャーデビュー</div>
+                <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+                  1989年の結成からライブハウスでの活動を重ね、1992年5月にミニアルバム『EVERYTHING』でトイズファクトリーよりメジャーデビューを果たしました。
+                </p>
+              </div>
+              <div class="p-4 rounded-xl bg-white/80 border border-amber-200">
+                <div class="text-xs font-bold text-amber-900 mb-1">1992年8月〜12月｜『君がいた夏』『抱きしめたい』リリース</div>
+                <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+                  1stシングル『君がいた夏』に続き、後に結婚式の定番バラードとしても愛される2ndシングル『抱きしめたい』を発売しました。
+                </p>
+              </div>
+              <div class="p-4 rounded-xl bg-white/80 border border-amber-200">
+                <div class="text-xs font-bold text-amber-900 mb-1">1993年11月｜4thシングル『CROSS ROAD』ロングヒット</div>
+                <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+                  ドラマ『同窓会』の主題歌に起用され、ジワジワとチャートを上昇して初のミリオンセラーを達成した出世作です。
+                </p>
+              </div>
+              <div class="p-4 rounded-xl bg-white/80 border border-amber-200">
+                <div class="text-xs font-bold text-amber-900 mb-1">1994年6月〜11月｜『innocent world』＆『Tomorrow never knows』</div>
+                <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+                  『innocent world』で初のオリコン1位＆日本レコード大賞を受賞。続く『Tomorrow never knows』は276万枚の大ヒットを記録しました。
+                </p>
+              </div>
+              <div class="p-4 rounded-xl bg-white/80 border border-amber-200">
+                <div class="text-xs font-bold text-amber-900 mb-1">1996年｜『名もなき詩』＆5thアルバム『深海』</div>
+                <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+                  『名もなき詩』が当時のオリコン初動売上歴代1位を記録。続く『花 -Memento-Mori-』やコンセプトアルバム『深海』で深い表現へと踏み込みました。
+                </p>
+              </div>
+              <div class="p-4 rounded-xl bg-white/80 border border-amber-200">
+                <div class="text-xs font-bold text-amber-900 mb-1">1999年｜7thアルバム『DISCOVERY』＆ライブ盤『1/42』</div>
+                <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+                  全国ツアー『DISCOVERY』を敢行し、9月には50万枚完全限定生産のライブアルバム『1/42』をリリースしました。
+                </p>
+              </div>
+              <div class="p-4 rounded-xl bg-white/80 border border-amber-200">
+                <div class="text-xs font-bold text-amber-900 mb-1">2000年｜『口笛』『NOT FOUND』＆9thアルバム『Q』</div>
+                <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+                  年明けの『口笛』から『NOT FOUND』、そして実験的かつ自由度の高いアルバム『Q』へと繋がる意欲的な年となりました。
+                </p>
+              </div>
+              <div class="p-4 rounded-xl bg-white/80 border border-amber-200">
+                <div class="text-xs font-bold text-amber-900 mb-1">2003年｜25thシングル『掌/くるみ』リリース</div>
+                <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+                  ラジオ限定オンエアで話題を呼んだ『タガタメ』の時期を経て、両A面シングル『掌/くるみ』を発表。ミュージックビデオも大きな反響を呼びました。
+                </p>
+              </div>
+              <div class="p-4 rounded-xl bg-white/80 border border-amber-200">
+                <div class="text-xs font-bold text-amber-900 mb-1">2005年｜『四次元 Four Dimensions』＆『I ♥ U』ドームツアー</div>
+                <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+                  4曲入りシングル『四次元 Four Dimensions』やアルバム『I ♥ U』を発表し、全国ドームツアーおよび『ap bank fes '05』へ出演しました。
+                </p>
+              </div>
+              <div class="p-4 rounded-xl bg-white/80 border border-amber-200">
+                <div class="text-xs font-bold text-amber-900 mb-1">2006年｜『箒星』＆『しるし』リリース</div>
+                <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+                  爽快な『箒星』に続き、ドラマ主題歌『しるし』が秋から冬にかけてロングヒットを記録しました。
+                </p>
+              </div>
+              <div class="p-4 rounded-xl bg-white/80 border border-amber-200">
+                <div class="text-xs font-bold text-amber-900 mb-1">2008年｜33rdシングル『HANABI』＆『SUPERMARKET FANTASY』</div>
+                <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+                  ドラマ『コード・ブルー』主題歌として書き下ろされた『HANABI』と、15thアルバム『SUPERMARKET FANTASY』が大ヒットしました。
+                </p>
+              </div>
+              <div class="p-4 rounded-xl bg-white/80 border border-amber-200">
+                <div class="text-xs font-bold text-amber-900 mb-1">2009年〜2010年｜『365日』＆映画『Split The Difference』</div>
+                <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+                  『365日』がCMソングとして広く親しまれ、2010年には音楽ドキュメンタリー映画『Split The Difference』公開と16thアルバム『SENSE』を発売しました。
+                </p>
+              </div>
+              <div class="p-4 rounded-xl bg-white/80 border border-amber-200">
+                <div class="text-xs font-bold text-amber-900 mb-1">2011年｜復興支援曲『かぞえうた』＆スタジアムツアー</div>
+                <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+                  配信限定シングル『かぞえうた』の収益全額を「ap bank Fund for Japan」へ寄付。夏には全国6ヶ所10公演のスタジアムツアーを開催しました。
+                </p>
+              </div>
+              <div class="p-4 rounded-xl bg-white/80 border border-amber-200">
+                <div class="text-xs font-bold text-amber-900 mb-1">2015年｜映画『REFLECTION』公開＆18thアルバム『REFLECTION』</div>
+                <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+                  『足音 〜Be Strong』『Starting Over』などを収録した大作アルバムをリリースし、ライブと映画を連動させた新たな試みを行いました。
+                </p>
+              </div>
+              <div class="p-4 rounded-xl bg-white/80 border border-amber-200">
+                <div class="text-xs font-bold text-amber-900 mb-1">2022年〜2025年｜30周年ツアー『半世紀へのエントランス』＆『miss you』</div>
+                <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+                  デビュー30周年ベストアルバム2作と大規模ドーム＆スタジアムツアーに続き、2023年に21stアルバム『miss you』を発売。2025年には『ap bank fes '25 at TOKYO DOME』にも出演しています。
+                </p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      guide: {
+        title: "施設案内",
+        keywords: ["施設", "案内", "フロア", "図書室", "ホール", "地下"],
+        render: () => `
+          <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-xs">
+            <h1 class="text-xl font-bold text-slate-900 mb-5">施設案内・フロア構成</h1>
+            <div class="grid sm:grid-cols-2 gap-4 text-sm">
+              <div class="p-4 rounded-lg bg-slate-50 border border-slate-200">
+                <div class="font-bold text-emerald-700 mb-1">2F｜図書室・学習スペース</div>
+                <p class="text-slate-600 text-xs leading-relaxed mb-2">蔵書約4万冊。郷土資料コーナーや静かに集中できる自習席を32席備えています。</p>
+                <button type="button" data-page="library" class="inline-link text-xs font-semibold text-emerald-700 hover:underline cursor-pointer">青葉 in Browser を開く →</button>
+              </div>
+              <div class="p-4 rounded-lg bg-slate-50 border border-slate-200">
+                <div class="font-bold text-emerald-700 mb-1">1F｜総合受付・多目的ホール</div>
+                <p class="text-slate-600 text-xs leading-relaxed">各種講座や地域イベントを開催しています。施設利用の申請もこちらで承ります。</p>
+              </div>
+              <div class="p-4 rounded-lg bg-slate-50 border border-slate-200 sm:col-span-2">
+                <div class="font-bold text-slate-500 mb-1">B1F｜地下書庫・旧資料室（関係者以外立入禁止）</div>
+                <p class="text-slate-500 text-xs leading-relaxed">寄贈された未整理資料を保管しています。現在、閲覧申請は受け付けておりません。</p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      access: {
+        title: "アクセス",
+        keywords: ["アクセス", "地図", "行き方", "場所", "住所", "大位市", "簗野区", "多可の通り"],
+        render: () => `
+          <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-xs">
+            <h1 class="text-xl font-bold text-slate-900 mb-2">アクセス・所在地</h1>
+            <p class="text-sm text-slate-600 mb-6">〒999-0142 大位市簗野区多可の通り前（大位市民公園 南側）</p>
+
+            <div class="grid md:grid-cols-2 gap-6 text-sm">
+              <div class="space-y-4">
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                  <h2 class="font-bold text-slate-900 mb-1.5">電車でお越しの方</h2>
+                  <p class="text-xs text-slate-600 leading-relaxed">
+                    大位電鉄 簗野線「<strong>東簗野（ひがしやの）駅</strong>」北口より徒歩8分。<br />
+                    改札を出て正面の「多可の通り」を北へ直進し、2つ目の信号（多可橋手前）を右折してすぐ左手です。
+                  </p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                  <h2 class="font-bold text-slate-900 mb-1.5">バスでお越しの方</h2>
+                  <p class="text-xs text-slate-600 leading-relaxed">
+                    大位市営バス 3系統「多可の通り前」停留所下車 徒歩1分。<br />
+                    （日中はおおむね20分間隔で運行しています）
+                  </p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                  <h2 class="font-bold text-slate-900 mb-1.5">お車でお越しの方</h2>
+                  <p class="text-xs text-slate-600 leading-relaxed">
+                    地下駐車場（18台・無料）をご利用いただけます。多可の通り沿いの側道からお入りください。
+                  </p>
+                </div>
+              </div>
+
+              <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 flex flex-col justify-between">
+                <div class="text-xs font-semibold text-slate-500 mb-2">周辺案内図（大位市簗野区多可の通り前）</div>
+                <svg viewBox="0 0 360 240" class="w-full h-auto rounded-lg bg-white border border-slate-200" aria-label="周辺案内図">
+                  <line x1="20" y1="120" x2="340" y2="120" stroke="#cbd5e1" stroke-width="14" />
+                  <line x1="180" y1="20" x2="180" y2="220" stroke="#cbd5e1" stroke-width="12" />
+                  <text x="190" y="114" font-size="10" fill="#64748b">多可の通り</text>
+                  <rect x="28" y="138" width="84" height="28" rx="4" fill="#e2e8f0" stroke="#94a3b8" />
+                  <text x="70" y="156" font-size="10" text-anchor="middle" fill="#334155">東簗野駅</text>
+                  <circle cx="180" cy="120" r="6" fill="#0ea5e9" />
+                  <text x="192" y="140" font-size="9" fill="#0369a1">多可の通り前(停)</text>
+                  <rect x="200" y="38" width="120" height="44" rx="6" fill="#059669" />
+                  <text x="260" y="64" font-size="11" font-weight="bold" text-anchor="middle" fill="#ffffff">青葉文化センター</text>
+                </svg>
+                <p class="text-[11px] text-slate-400 mt-2">※ 施設裏手の旧道は現在通行止めとなっております。</p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      inbox: {
+        title: "受信箱",
+        keywords: ["受信箱", "メール", "メッセージ", "通知"],
+        render: () => `
+          <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-xs">
+            <div class="flex items-center justify-between mb-5">
+              <h1 class="text-xl font-bold text-slate-900">受信箱</h1>
+              <span class="text-xs text-slate-500">全 ${appState.inboxMessages.length} 件</span>
+            </div>
+            <div class="space-y-3">
+              ${appState.inboxMessages.map((msg) => {
+                const isOpen = appState.openedMessageId === msg.id;
+                return `
+                  <article class="rounded-xl border ${msg.unread ? 'border-emerald-300 bg-emerald-50/40' : 'border-slate-200 bg-slate-50/60'} overflow-hidden">
+                    <button type="button" data-msg-id="${msg.id}" class="inbox-item-btn w-full text-left p-4 hover:bg-slate-100/70 transition cursor-pointer">
+                      <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                        <span class="text-xs font-semibold text-emerald-700 min-h-[1rem]">${msg.from || '　'}</span>
+                        <span class="text-xs text-slate-400">${msg.date}</span>
+                      </div>
+                      <div class="flex items-center justify-between gap-2">
+                        <h2 class="font-bold text-slate-900 text-sm">${msg.subject}</h2>
+                        <span class="text-xs text-slate-500">${isOpen ? '▲ 閉じる' : '▼ 開く'}</span>
+                      </div>
+                    </button>
+                    ${isOpen ? `
+                      <div class="px-4 pb-4 pt-2 border-t border-slate-200/70 bg-white">
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line">${msg.body}</p>
+                        ${msg.type === 'time-turner' ? `
+                          <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap gap-2.5">
+                            <button id="btn-use-turner" type="button" class="px-4 py-2 text-xs font-semibold bg-amber-700 hover:bg-amber-800 text-white rounded-lg transition cursor-pointer">
+                              逆転時計を使う
+                            </button>
+                            <button id="btn-restore-era" type="button" class="px-4 py-2 text-xs font-semibold bg-slate-200 hover:bg-slate-300 text-slate-800 rounded-lg transition cursor-pointer">
+                              戻る
+                            </button>
+                          </div>
+                        ` : ''}
+                      </div>
+                    ` : ''}
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `
+      },
+
+      contact: {
+        title: "お問い合わせ",
+        keywords: ["お問い合わせ", "連絡", "電話", "メール", "質問"],
+        render: () => `
+          <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-xs max-w-2xl">
+            <h1 class="text-xl font-bold text-slate-900 mb-2">お問い合わせ</h1>
+            <p class="text-sm text-slate-600 mb-5">施設のご利用に関するご質問や不具合のご報告は、以下のフォームよりお送りください。</p>
+            <form id="contact-form" class="space-y-4 text-sm">
+              <div>
+                <label for="contact-name" class="block font-medium text-slate-700 mb-1">お名前</label>
+                <input id="contact-name" type="text" required class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="お名前をご入力ください" />
+              </div>
+              <div>
+                <label for="contact-body" class="block font-medium text-slate-700 mb-1">お問い合わせ内容</label>
+                <textarea id="contact-body" rows="4" required class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="ご用件をご入力ください"></textarea>
+              </div>
+              <button type="submit" class="px-5 py-2 bg-emerald-600 text-white font-medium rounded-lg hover:bg-emerald-700 transition cursor-pointer">
+                送信する
+              </button>
+            </form>
+          </div>
+        `
+      }
+    };
+
+    // =========================================================
+    // DOM参照とUI制御
+    // =========================================================
+    const mainEl = document.getElementById('app-main');
+    const searchForm = document.getElementById('search-form');
+    const searchInput = document.getElementById('search-input');
+    const toastEl = document.getElementById('toast');
+    const birthdayOverlay = document.getElementById('birthday-overlay');
+    const birthdayCloseBtn = document.getElementById('birthday-close-btn');
+    const navMrChildren = document.getElementById('nav-mrchildren');
+    const footerCopy = document.getElementById('footer-copy');
+    const logoBadge = document.getElementById('logo-badge');
+    const logoSub = document.getElementById('logo-sub');
+    const bookModal = document.getElementById('book-modal');
+    const bookModalTitle = document.getElementById('book-modal-title');
+    const bookModalMeta = document.getElementById('book-modal-meta');
+    const bookModalBody = document.getElementById('book-modal-body');
+    const bookModalClose = document.getElementById('book-modal-close');
+
+    let toastTimer = null;
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.add('hidden');
+      }, 4500);
+    }
+
+    function applyEraTheme() {
+      if (appState.era1978) {
+        document.body.classList.add('era-1978');
+        document.body.classList.remove('bg-slate-50', 'text-slate-800');
+        navMrChildren.classList.remove('hidden');
+        footerCopy.innerHTML = "&copy; 1978（昭和53年） 青葉文化センター All Rights Reserved.";
+        logoBadge.classList.remove('bg-emerald-600');
+        logoBadge.classList.add('bg-amber-800');
+        logoSub.textContent = "昭和53年12月2日 特別記録仕様";
+      } else {
+        document.body.classList.remove('era-1978');
+        document.body.classList.add('bg-slate-50', 'text-slate-800');
+        navMrChildren.classList.add('hidden');
+        footerCopy.innerHTML = "&copy; 2026 青葉文化センター All Rights Reserved.";
+        logoBadge.classList.add('bg-emerald-600');
+        logoBadge.classList.remove('bg-amber-800');
+        logoSub.textContent = "Aoba Community & Culture Center";
+      }
+    }
+
+    function updateInboxBadges() {
+      const unreadCount = appState.inboxMessages.filter((m) => m.unread).length;
+      document.querySelectorAll('.inbox-badge').forEach((badge) => {
+        if (unreadCount > 0) {
+          badge.textContent = String(unreadCount);
+          badge.classList.remove('hidden');
+        } else {
+          badge.classList.add('hidden');
+        }
+      });
+    }
+
+    function updateNavActive(pageId) {
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        if (btn.dataset.page === pageId) {
+          btn.classList.add('text-emerald-700', 'bg-emerald-50');
+          btn.classList.remove('text-slate-600');
+        } else {
+          btn.classList.remove('text-emerald-700', 'bg-emerald-50');
+          btn.classList.add('text-slate-600');
+        }
+      });
+    }
+
+    function openBookModal(title, meta, body) {
+      bookModalTitle.textContent = title;
+      bookModalMeta.textContent = meta;
+      bookModalBody.textContent = body;
+      bookModal.classList.remove('hidden');
+    }
+
+    function addInboxMessage(msgObj) {
+      const exists = appState.inboxMessages.some((m) => m.id === msgObj.id);
+      if (exists) {
+        appState.inboxMessages = appState.inboxMessages.map((m) =>
+          m.id === msgObj.id ? { ...msgObj, unread: true } : m
+        );
+      } else {
+        appState.inboxMessages.unshift(msgObj);
+      }
+      updateInboxBadges();
+      saveState();
+    }
+
+    function renderNormalPage(pageId) {
+      const page = NORMAL_PAGES[pageId] || NORMAL_PAGES.home;
+      applyEraTheme();
+      updateNavActive(pageId);
+      mainEl.innerHTML = page.render();
+      bindDynamicEvents();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderNewsDetail(newsId) {
+      const item = NEWS_ITEMS.find((n) => n.id === newsId);
+      if (!item || !item.renderDetail) return;
+      if (newsId === 'bug-report') {
+        appState.bugNoticeOpened = true;
+        saveState();
+      }
+      applyEraTheme();
+      updateNavActive('news');
+      mainEl.innerHTML = item.renderDetail();
+      bindDynamicEvents();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderSearchResults(query) {
+      const q = query.trim();
+      if (!q) return;
+
+      // タイムターナー検索 → 受信箱にハーマイオニーから「逆転時計」を送信
+      if (q.includes(_d(_K.turner))) {
+        addInboxMessage({
+          id: "time-turner",
+          from: _d("44OP44O844Oe44Kk44Kq44OL44O844Kw44Os44Oz44K444Oj44O8"),
+          date: "2026.12.02",
+          subject: _d("6YCG6Lui5pmC6KiI"),
+          body: _d("6a2U5rOV55yB44Gu6KiY6Yyy5aSW44GL44KJ44GC44Gq44Gf44Gu5qSc57Si44KS5qSc55+l44GX44G+44GX44Gf44CCCuOBqeOBhuOBl+OBpuOCguaIu+OCiuOBn+OBhOmBjuWOu+OBruaXpeOBjOOBguOCi+OBquOCieOAgeOBk+OBruOAjOmAhui7ouaZguioiOOAjeOCkuS4gOaZgueahOOBq+iyuOOBl+WHuuOBl+OBvuOBmeOAggrkvb/jgYTntYLjgo/jgaPjgZ/jgonjgIHlv4XjgZrlhYPjga7mmYLku6PjgbjmiLvjgZfjgabjgY/jgaDjgZXjgYTjga3jgII="),
+          unread: true,
+          type: "time-turner"
+        });
+        showToast("受信箱に新しいメッセージが届きました！");
+        renderNormalPage('inbox');
+        return;
+      }
+
+      // タイムスリップ / 過去に戻る検索 → 1件の限定ページを表示
+      const hasSlipKeyword = _K.slip.some((k) => q.includes(_d(k)));
+      const escapedQ = q.replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+
+      if (hasSlipKeyword) {
+        updateNavActive(null);
+        mainEl.innerHTML = `
+          <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-xs">
+            <h1 class="text-lg font-bold text-slate-900 mb-4">「${escapedQ}」の検索結果（1件）</h1>
+            <ul class="divide-y divide-slate-100">
+              <li class="py-3">
+                <button id="open-slip-page-btn" type="button" class="font-semibold text-emerald-700 hover:underline text-left cursor-pointer">
+                  時を越える記録について
+                </button>
+                <p class="text-xs text-slate-500 mt-1">タイムスリップの方法に関する非公開メモが見つかりました。</p>
+              </li>
+            </ul>
+          </div>
+        `;
+        const slipBtn = document.getElementById('open-slip-page-btn');
+        if (slipBtn) {
+          slipBtn.addEventListener('click', () => {
+            mainEl.innerHTML = _d("CjxkaXYgY2xhc3M9ImJnLXdoaXRlIHJvdW5kZWQtMnhsIGJvcmRlciBib3JkZXItc2xhdGUtMzAwIHAtNiBzbTpwLTggc2hhZG93LXNtIG1heC13LTN4bCI+CiAgPGRpdiBjbGFzcz0idGV4dC14cyBmb250LW1vbm8gdGV4dC1lbWVyYWxkLTcwMCBtYi0yIj5BUkNISVZFIC8vIEhJRERFTiBSRUNPUkQ8L2Rpdj4KICA8aDEgY2xhc3M9InRleHQteGwgc206dGV4dC0yeGwgZm9udC1ib2xkIHRleHQtc2xhdGUtOTAwIG1iLTQiPuaZguOCkui2iuOBiOOCi+iomOmMsuOBq+OBpOOBhOOBpjwvaDE+CiAgPGRpdiBjbGFzcz0ic3BhY2UteS00IHRleHQtc20gdGV4dC1zbGF0ZS03MDAgbGVhZGluZy1yZWxheGVkIj4KICAgIDxwPgogICAgICDoqr/mn7vjga7ntZDmnpzjgIHjgr/jgqTjg6Djgrnjg6rjg4Pjg5fjga7mlrnms5XjgpLopovjgaTjgZHjgovjgZPjgajjgYzjgafjgY3jgZ/jgILjgZ/jgaDjgIHjgZPjgYbjgZfjgabjgqTjg7Pjgr/jg7zjg43jg4Pjg4jkuIrjgavovInjgZvjgabjgYrjgY/jgajjg5Djg6zjgabmgqrnlKjjgZXjgozjgYvjga3jgpPjgILkvZXjgYvjgYTjgYTmlrnms5Xjga/jgarjgYTjgoLjga7jgYvjgILjgZ3jgYbjgaDmnKzjgaDjgIHmnKzjgavmrovjgZfjgabjgYrjgZPjgYbjgILjgZ3jgYbjgZnjgozjgbDjgY3jgaPjgajopovjgaTjgYvjgorjgavjgY/jgYTjga/jgZrjgZjjgoMKICAgIDwvcD4KICA8L2Rpdj4KICA8ZGl2IGNsYXNzPSJtdC02IHB0LTQgYm9yZGVyLXQgYm9yZGVyLXNsYXRlLTEwMCBmbGV4IGdhcC0zIj4KICAgIDxidXR0b24gdHlwZT0iYnV0dG9uIiBkYXRhLXBhZ2U9ImhvbWUiIGNsYXNzPSJpbmxpbmUtbGluayBweC00IHB5LTIgdGV4dC14cyBmb250LW1lZGl1bSBiZy1zbGF0ZS0xMDAgaG92ZXI6Ymctc2xhdGUtMjAwIHRleHQtc2xhdGUtNzAwIHJvdW5kZWQtbGcgdHJhbnNpdGlvbiBjdXJzb3ItcG9pbnRlciI+44OI44OD44OX44G45oi744KLPC9idXR0b24+CiAgPC9kaXY+CjwvZGl2Pgo=");
+            bindDynamicEvents();
+          });
+        }
+        return;
+      }
+
+      // 通常ページの検索
+      updateNavActive(null);
+      const matches = Object.entries(NORMAL_PAGES).filter(([, page]) => {
+        const textPool = [page.title, ...page.keywords].join(' ').toLowerCase();
+        return textPool.includes(q.toLowerCase());
+      });
+
+      if (matches.length === 0) {
+        mainEl.innerHTML = `
+          <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-xs">
+            <h1 class="text-lg font-bold text-slate-900 mb-2">「${escapedQ}」の検索結果</h1>
+            <p class="text-sm text-slate-600 mb-4">該当するページは見つかりませんでした。別のキーワードでお試しください。</p>
+            <button type="button" data-page="home" class="inline-link text-sm text-emerald-600 font-medium hover:underline cursor-pointer">トップページへ戻る</button>
+          </div>
+        `;
+      } else {
+        mainEl.innerHTML = `
+          <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-xs">
+            <h1 class="text-lg font-bold text-slate-900 mb-4">「${escapedQ}」の検索結果（${matches.length}件）</h1>
+            <ul class="divide-y divide-slate-100">
+              ${matches.map(([id, page]) => `
+                <li class="py-3">
+                  <button type="button" data-page="${id}" class="inline-link font-semibold text-emerald-700 hover:underline text-left cursor-pointer">${page.title}</button>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+        `;
+      }
+      bindDynamicEvents();
+    }
+
+    function bindDynamicEvents() {
+      document.querySelectorAll('.inline-link').forEach((el) => {
+        el.addEventListener('click', () => renderNormalPage(el.dataset.page));
+      });
+
+      document.querySelectorAll('.news-open-btn').forEach((el) => {
+        el.addEventListener('click', () => renderNewsDetail(el.dataset.newsId));
+      });
+
+      document.querySelectorAll('.read-book-btn').forEach((el) => {
+        el.addEventListener('click', () => {
+          const book = LIBRARY_BOOKS.find((b) => b.id === el.dataset.bookId);
+          if (book && book.readable) {
+            openBookModal(book.title, `${book.category}｜${book.author}`, book.body);
+          }
+        });
+      });
+
+      // 受信箱のメッセージ開閉 & 逆転時計ボタン
+      document.querySelectorAll('.inbox-item-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.msgId;
+          const target = appState.inboxMessages.find((m) => m.id === id);
+          if (target) target.unread = false;
+          appState.openedMessageId = appState.openedMessageId === id ? null : id;
+          updateInboxBadges();
+          saveState();
+          renderNormalPage('inbox');
+        });
+      });
+
+      const btnUseTurner = document.getElementById('btn-use-turner');
+      if (btnUseTurner) {
+        btnUseTurner.addEventListener('click', () => {
+          appState.era1978 = true;
+          saveState();
+          showToast('逆転時計が回り、1978年（昭和53年）12月2日へ移動しました');
+          renderNormalPage('home');
+        });
+      }
+
+      const btnRestoreEra = document.getElementById('btn-restore-era');
+      if (btnRestoreEra) {
+        btnRestoreEra.addEventListener('click', () => {
+          appState.era1978 = false;
+          saveState();
+          showToast('元の時代（2026年）へ戻りました');
+          renderNormalPage('home');
+        });
+      }
+
+      // 青葉 in Browser 専用検索
+      const libForm = document.getElementById('library-search-form');
+      if (libForm) {
+        libForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const inputEl = document.getElementById('library-search-input');
+          const resBox = document.getElementById('library-search-result');
+          const q = inputEl.value.trim();
+          if (!q) return;
+
+          resBox.classList.remove('hidden');
+          const isSecretBook = _K.libSlip.some((k) => q.includes(_d(k)));
+
+          if (isSecretBook) {
+            resBox.innerHTML = `
+              <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <div class="text-xs font-semibold text-amber-800">蔵書検索：1件該当</div>
+                  <div class="font-bold text-slate-900 text-sm mt-0.5">${_d("5pmC6ZaT5peF6KGM44Go6YCG6Lui44Gu5pu4")}</div>
+                  <div class="text-xs text-slate-600">著者：${_d("5Yy/5ZCN56CU56m26ICF")}</div>
+                </div>
+                <button id="open-secret-book-btn" type="button" class="px-4 py-2 bg-amber-700 hover:bg-amber-800 text-white text-xs font-semibold rounded-lg transition shrink-0 cursor-pointer">
+                  この作品を読む
+                </button>
+              </div>
+            `;
+            document.getElementById('open-secret-book-btn').addEventListener('click', () => {
+              openBookModal(
+                _d("5pmC6ZaT5peF6KGM44Go6YCG6Lui44Gu5pu4"),
+                `特別蔵書｜${_d("5Yy/5ZCN56CU56m26ICF")}`,
+                _d("56ys5LiA56ug77ya5pmC44Gu5o+644KJ44GO44Gu44GT44GoCgrljYPkuZ3nmb7kuIPljYHlhavlubTljYHkuozmnIjkuozml6XigJXigJXjgYLjgovjgYTjgajlsIrjgY3kuIDml6Xjga7oqJjmhrbjgIHjgZPjga7ph4zjga7mloflgInjgavmt7HjgY/liLvjgb7jgozjgZ/jgorjgIIK5bi444Gu5pmC6KiI44KE5pqm44Gu54uC44Gy5aeL44KA44KL5oqY44CB44Gd44Gv6YGO44GO44GX5LiW44G444Gu5omJ44Gu44KP44Ga44GL44Gr6ZaL44GN44Gf44KL5YWG44GX44Gr44G744GL44Gq44KJ44Ga44CCCgrnrKzkuoznq6DvvJrnpoHjgZjjgonjgozjgZflkarmlofjga7jgZPjgagKCuOCguOBl+ecn+OBq+mBjuWOu+OBruW+oeWnv+OCkuimi+OBvuOBu+OBl+OBqOmhmOOBr+OBsOOAgeeri+OBoei/lOOCi+OCguOBvuOBn+W/g+OBruOBvuOBvuOBquOCiuOAguOBn+OBqOOBsuelnuOBruaKvOOBl+eVmeOCgee1puOBteOBqOOCguOAgeW1kOOBruWQueOBjeiNkuOBtuOBqOOCguOAgeaxneOCkueVmeOCgeW+l+OCi+OBr+axneiHqui6q+OBruOBv+OAggoK44K/44Kk44Og44K544Oq44OD44OX44Gu5ZGq5paH44CM44K/44Kk44Og44K/44O844OK44O844CN")
+              );
+            });
+            return;
+          }
+
+          const matched = LIBRARY_BOOKS.filter((b) =>
+            `${b.title} ${b.author} ${b.category}`.toLowerCase().includes(q.toLowerCase())
+          );
+
+          if (matched.length === 0) {
+            resBox.innerHTML = `<p class="text-xs text-slate-500">該当する本は見つかりませんでした。</p>`;
+          } else {
+            resBox.innerHTML = `
+              <div class="text-xs font-semibold text-slate-500 mb-2">検索結果（${matched.length}件）</div>
+              <ul class="space-y-2 text-sm">
+                ${matched.map((b) => `
+                  <li class="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                    <div>
+                      <span class="font-semibold text-slate-800">${b.title}</span>
+                      <span class="text-xs text-slate-500 ml-2">${b.author}</span>
+                    </div>
+                    ${b.readable
+                      ? `<button type="button" data-book-id="${b.id}" class="read-book-btn text-xs font-semibold text-emerald-700 hover:underline cursor-pointer">この作品を読む</button>`
+                      : `<span class="text-xs text-slate-400">公開準備中</span>`
+                    }
+                  </li>
+                `).join('')}
+              </ul>
+            `;
+            bindDynamicEvents();
+          }
+        });
+      }
+
+      // バースデーイベントフォーム
+      const birthdayForm = document.getElementById('birthday-form');
+      if (birthdayForm) {
+        birthdayForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const m = Number(document.getElementById('birth-month').value);
+          const d = Number(document.getElementById('birth-day').value);
+          if (m === 12 && d === 2) {
+            birthdayOverlay.classList.remove('hidden');
+          } else {
+            showToast('該当するイベント対象のお誕生日ではないようです。');
+          }
+        });
+      }
+
+      // お問い合わせフォーム（バグ報告キーワード判定）
+      const contactForm = document.getElementById('contact-form');
+      if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const bodyVal = document.getElementById('contact-body').value.trim();
+          const matchedBug = _K.bug.some((k) => bodyVal.includes(_d(k)));
+
+          contactForm.reset();
+
+          if (matchedBug) {
+            addInboxMessage({
+              id: "bug-thanks",
+              from: "",
+              date: "2026.12.02",
+              subject: "バグ報告のお礼",
+              body: _d("44OQ44Kw44Gu44GU5aCx5ZGK44GC44KK44GM44Go44GG44GU44GW44GE44G+44GZ44CCCgrlvZPjgrXjgqTjg4jjgafjga/jgZTjgY/nqIDjgavjgIHpgY7ljrvjga7mmYLplpPou7jjgajoqJjpjLLjgYzmt7fnt5rjgZfjgabjgZfjgb7jgYbnj77osaHjgYznorroqo3jgZXjgozjgabjgYrjgorjgb7jgZnjgIIK44KC44GX44GL44GZ44KL44Go44CB5b2T5pmC44Gu6KiY6Yyy44Gu5Lit44Gr44CO44K/44Kk44Og44K544Oq44OD44OX44CP44Gu5pa55rOV44GM44G+44Gg5q6L44GV44KM44Gm44GE44KL44Gu44GL44KC44GX44KM44G+44Gb44KT4oCm4oCm44CC"),
+              unread: true,
+              type: "normal"
+            });
+            showToast("お問い合わせを送信しました。受信箱に新しいメッセージが届いています。");
+          } else {
+            showToast("お問い合わせを受け付けました。");
+          }
+        });
+      }
+    }
+
+    // モーダル・オーバーレイ閉じる
+    birthdayCloseBtn.addEventListener('click', () => birthdayOverlay.classList.add('hidden'));
+    bookModalClose.addEventListener('click', () => bookModal.classList.add('hidden'));
+    bookModal.addEventListener('click', (e) => {
+      if (e.target === bookModal) bookModal.classList.add('hidden');
+    });
+
+    // ナビ・ロゴ・受信箱
+    document.querySelectorAll('.nav-btn').forEach((btn) => {
+      btn.addEventListener('click', () => renderNormalPage(btn.dataset.page));
+    });
+    document.querySelectorAll('.inbox-trigger').forEach((btn) => {
+      btn.addEventListener('click', () => renderNormalPage('inbox'));
+    });
+    document.getElementById('logo-btn').addEventListener('click', () => renderNormalPage('home'));
+
+    // サイト内検索送信
+    searchForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      renderSearchResults(searchInput.value);
+    });
+
+    // 初期表示
+    updateInboxBadges();
+    renderNormalPage('home');
+  </script>
+</body>
+</html>
